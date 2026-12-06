@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROAST &amp; CRUMB — Specialty Coffee Bar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="ambient-glow glow-1" aria-hidden="true"></div>
+    <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+    <div class="page">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">☕</div>
+                <div>
+                    <span class="eyebrow">SPECIALTY COFFEE BAR • LIVE BUILDER</span>
+                    <h1>Roast <span class="serif-italic">&amp;</span> Crumb</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="orders-counter">
+                    <span>Заказов в ленте</span>
+                    <strong id="ordersCount">0</strong>
+                </div>
+                <div id="statusBadge" class="badge">
+                    <span class="pulse-dot"></span>
+                    <span id="statusText">Готово к сборке</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="builder">
+                <!-- Шаг 1 -->
+                <div class="bento-card">
+                    <div class="block-head">
+                        <div class="step-title">
+                            <span class="step-num">01</span>
+                            <div>
+                                <h2>Выберите основу</h2>
+                                <p class="step-sub">Зерно свежей обжарки, матча или ремесленная выпечка</p>
+                            </div>
+                        </div>
+                        <div class="filters" id="categoryFilters">
+                            <button type="button" class="chip active" data-category="Все">Все позиции</button>
+                            <button type="button" class="chip" data-category="Кофе">Кофе</button>
+                            <button type="button" class="chip" data-category="Матча">Матча</button>
+                            <button type="button" class="chip" data-category="Выпечка">Выпечка</button>
+                        </div>
+                    </div>
+                    <div id="menuGrid" class="menu-grid"></div>
+                </div>
+
+                <!-- Шаг 2 -->
+                <div class="bento-card">
+                    <div class="step-title mb-16">
+                        <span class="step-num">02</span>
+                        <div>
+                            <h2>Объём и подача</h2>
+                            <p class="step-sub">Автоматический пересчёт стоимости и пищевой ценности</p>
+                        </div>
+                    </div>
+                    <div class="size-group" id="sizeGroup">
+                        <button type="button" class="size-btn" data-size="S">
+                            <div class="size-top">
+                                <span class="size-letter">S</span>
+                                <span class="size-ml">250 мл</span>
+                            </div>
+                            <span class="size-meta">-15% от цены • -30 ккал</span>
+                        </button>
+                        <button type="button" class="size-btn active" data-size="M">
+                            <div class="size-top">
+                                <span class="size-letter">M</span>
+                                <span class="size-ml">350 мл</span>
+                            </div>
+                            <span class="size-meta">Классический баланс</span>
+                        </button>
+                        <button type="button" class="size-btn" data-size="L">
+                            <div class="size-top">
+                                <span class="size-letter">L</span>
+                                <span class="size-ml">450 мл</span>
+                            </div>
+                            <span class="size-meta">+25% к цене • +55 ккал</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Шаг 3 -->
+                <div class="bento-card">
+                    <div class="step-title mb-16">
+                        <span class="step-num">03</span>
+                        <div>
+                            <h2>Авторские добавки</h2>
+                            <p class="step-sub">Настройте вкус под себя — можно выбрать несколько</p>
+                        </div>
+                    </div>
+                    <div id="addonsList" class="addons-grid"></div>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <!-- Визуальный чек -->
+                <div class="receipt-card">
+                    <div class="receipt-header">
+                        <span class="receipt-tag">ВАШ ЗАКАЗ</span>
+                        <span id="previewCategory" class="category-pill">Кофе</span>
+                    </div>
+
+                    <!-- Живой визуализатор стакана / тарелки -->
+                    <div class="cup-stage">
+                        <div id="cupVisual" class="cup-visual size-M theme-coffee">
+                            <div class="cup-steam">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="cup-lid"></div>
+                            <div class="cup-body">
+                                <div class="cup-sleeve">
+                                    <span>R&amp;C</span>
+                                    <small id="cupSizeLabel">M</small>
+                                </div>
+                                <div id="cupAddonsDots" class="cup-dots"></div>
+                            </div>
+                        </div>
+                        <div class="cup-info">
+                            <h3 id="previewTitle" class="receipt-item">Загрузка...</h3>
+                            <p id="previewAddons" class="receipt-addons">Без добавок</p>
+                        </div>
+                    </div>
+
+                    <!-- Калории + прогресс-бар -->
+                    <div class="kcal-bar-wrap">
+                        <div class="kcal-bar-head">
+                            <span>Энергетическая ценность</span>
+                            <strong id="previewCalories">0 ккал</strong>
+                        </div>
+                        <div class="kcal-track">
+                            <div id="kcalFill" class="kcal-fill" style="width: 25%"></div>
+                        </div>
+                    </div>
+
+                    <div class="total-box">
+                        <div>
+                            <span class="metric-label">Итого к оплате</span>
+                            <span class="metric-hint">Пересчитано через AJAX</span>
+                        </div>
+                        <strong id="previewPrice" class="total-price">0 ₽</strong>
+                    </div>
+
+                    <form id="orderForm" class="order-form">
+                        <div class="input-wrap">
+                            <label for="customerName">Имя на стаканчике</label>
+                            <input id="customerName" type="text" placeholder="Например, Артём" required maxlength="60" autocomplete="off" />
+                        </div>
+                        <button type="submit" id="submitBtn" class="submit-btn">
+                            <span>Отправить бариста</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                        <p id="orderMessage" class="form-msg" role="status"></p>
+                    </form>
+                </div>
+
+                <!-- Лента заказов -->
+                <div class="bento-card history-card">
+                    <div class="history-head">
+                        <div>
+                            <h2>Лента бариста</h2>
+                            <p class="step-sub">Последние 20 заказов из SQLite</p>
+                        </div>
+                        <button type="button" id="refreshOrdersBtn" class="ghost-btn" title="Обновить список">↻ Обновить</button>
+                    </div>
+                    <div id="ordersList" class="orders-list"></div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
